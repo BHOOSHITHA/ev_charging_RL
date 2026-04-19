@@ -1,0 +1,40 @@
+# Commands to run the EV Charging Optimization Project
+
+There are two main interfaces for this project: 
+1. The Full Stack Dashboard (FastAPI Backend + Next.js Frontend)
+2. The Streamlit Application
+
+Choose the commands for the interface you wish to run. Ensure you are in the root project folder before beginning.
+
+==================================================
+1. FULL STACK DASHBOARD (FastAPI + Next.js)
+==================================================
+You need to run BOTH the backend and the frontend in separate terminal windows.
+
+--- BACKEND (Terminal 1) ---
+cd backend
+python -m venv venv
+.\venv\Scripts\activate
+pip install -r requirements.txt
+python -m uvicorn main:app --port 8080 --reload
+# The backend will be running at http://localhost:8080
+
+--- FRONTEND (Terminal 2) ---
+cd frontend
+npm install
+npm run dev
+# The frontend will be running at http://localhost:3001
+
+
+==================================================
+2. STREAMLIT APPLICATION
+==================================================
+If you want to run the standalone Streamlit app located in the root directory:
+
+--- (Terminal 1) ---
+# Ensure you are in the root directory of the project
+python -m venv venv
+.\venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+# The Streamlit app will open in your browser
